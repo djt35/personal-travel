@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morocco New Year sun — 28 Dec 2026 → 2 Jan 2027</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #e5e5e5; }
+    #map { width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; z-index: 1; }
+    .panel { position: fixed; z-index: 1000; background: rgba(15,15,15,0.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+    .left { top: 16px; left: 16px; width: 420px; max-height: calc(100vh - 32px); overflow-y: auto; }
+    .right { top: 16px; right: 16px; width: 460px; max-height: calc(100vh - 32px); overflow-y: auto; }
+    h1 { font-size: 18px; color: #fff; }
+    .sub { font-size: 12px; color: #a3a3a3; margin: 2px 0 10px; line-height: 1.45; }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: #a3a3a3; margin: 14px 0 6px; }
+    .card { padding: 9px 11px; margin-bottom: 6px; border-left: 4px solid; background: rgba(255,255,255,0.03); border-radius: 8px; font-size: 12px; color: #d4d4d4; line-height: 1.45; cursor: pointer; }
+    .card:hover { background: rgba(255,255,255,0.07); }
+    .card b { color: #fff; }
+    .card .tot { display: block; margin-top: 4px; color: #fff; font-weight: 700; }
+    .card.grey { border-color: #6b7280; cursor: default; opacity: .85; }
+    .tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: #f59e0b; color: #111; margin-left: 4px; }
+    .warn { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.5); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.5; color: #fecaca; margin: 8px 0; }
+    .warn b { color: #fff; }
+    .btn { display: inline-block; font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 8px; background: rgba(255,255,255,0.12); color: #e5e5e5; cursor: pointer; margin: 2px 4px 2px 0; border: none; }
+    .btn:hover { background: rgba(255,255,255,0.2); }
+    .wx { font-size: 12px; line-height: 1.5; color: #d4d4d4; }
+    .budget { margin: 4px 0 8px; }
+    .brow { display: flex; align-items: center; font-size: 11px; margin: 4px 0; }
+    .brow span.l { width: 120px; color: #a3a3a3; }
+    .bar { flex: 1; height: 10px; background: rgba(255,255,255,0.06); border-radius: 5px; overflow: hidden; margin: 0 6px; }
+    .bar i { display: block; height: 100%; border-radius: 5px; }
+    .brow span.v { width: 92px; text-align: right; color: #fff; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    td { padding: 6px 3px; border-top: 1px solid rgba(255,255,255,0.06); vertical-align: top; }
+    tr:hover td { background: rgba(255,255,255,0.05); }
+    .grp td { color: #737373; font-size: 10px; text-transform: uppercase; letter-spacing: .6px; padding-top: 10px; }
+    .code { display: inline-block; min-width: 26px; height: 26px; border-radius: 13px; color: #111; font-weight: 800; font-size: 11px; text-align: center; line-height: 26px; cursor: pointer; padding: 0 3px; }
+    .book a { display: inline-block; font-size: 10px; font-weight: 600; padding: 3px 7px; border-radius: 6px; background: #7dd3fc; color: #06283a; text-decoration: none; margin-top: 2px; }
+    .req { font-size: 10px; color: #a3a3a3; display: block; margin-top: 2px; }
+    .ok { color: #34d399; } .nc { color: #fbbf24; } .no { color: #f87171; }
+    .note { font-size: 11px; color: #8a8a8a; line-height: 1.5; margin-top: 10px; }
+    .note a { color: #7dd3fc; }
+    ol { font-size: 12px; line-height: 1.55; padding-left: 18px; color: #d4d4d4; }
+    .legend { font-size: 11px; line-height: 1.7; }
+    .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1px solid #fff; }
+    .lbl { background: none; border: none; box-shadow: none; color: #111; font-weight: 800; font-size: 10px; }
+    .lbl:before { display: none; }
+    .lblw { background: rgba(0,0,0,0.55); border: none; box-shadow: none; color: #fff; font-weight: 700; font-size: 10px; }
+    .leaflet-popup-content-wrapper { background: rgba(20,20,20,0.96); color: #e5e5e5; border-radius: 12px; }
+    .leaflet-popup-tip { background: rgba(20,20,20,0.96); }
+    .leaflet-popup-content { font-size: 12px; line-height: 1.45; }
+    .leaflet-popup-content a { color: #7dd3fc; }
+    .foot { font-size: 11px; color: #fbbf24; margin-top: 12px; }
+    @media (max-width: 1000px) {
+      .left { width: calc(100vw - 24px); left: 12px; top: 12px; max-height: 48vh; }
+      .right { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; max-height: 40vh; }
+    }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="panel left">
+  <h1>Morocco New Year sun — 28 Dec 2026 → 2 Jan 2027</h1>
+  <div class="sub">Family of 3 (2 adults + child aged 5). UK base: Much Hadham, ~15 min from Stansted. David on leave to Fri 1 Jan, back at work Mon 4 Jan. LeShuttle ref 30432660: out Fri 25 Dec 20:16 Calais→Folkestone; return booked Tue 29 Dec 14:24 Folkestone→Calais (Short Stay Flexiplus).</div>
+
+  <div class="warn"><b>LeShuttle caveat.</b> Flying from the UK means moving the tunnel return from 29 Dec to 2/3 Jan. A Short Stay ticket must return within 5 calendar days, so it has to be amended to a standard Flexiplus return (fare difference — <b>check in Manage Booking before booking flights</b>). The booking also lists the Tesla Model Y as "High car (over 1.85 m)"; the car is ~1.62 m — correct it at the same time.</div>
+
+  <button class="btn" id="vMor">Zoom: Morocco</button><button class="btn" id="vAll">Zoom: Europe → Morocco flights</button>
+
+  <h2>Options (click to fly)</h2>
+  <div id="opts"></div>
+
+  <h2>Not viable now</h2>
+  <div class="card grey"><b>Club Med Marrakech La Palmeraie (CM)</b><br>Club Med's own site returns "No accommodation available" for every New Year pairing tested (27/28/29/30 Dec → 2/3 Jan, with and without child), although the calendar shows "limited availability" with guide prices of £2,236 pp per 7 nights from 28 Dec. Worth one phone call for cancellations (Club Med UK 03453 676767). From 9 Jan on sale at about £900 pp/week.</div>
+  <div class="card grey"><b>Algeria</b><br>UK and Belgian passports both need a consular visa in advance (typically 2–4 weeks; visa on arrival only for organised southern/Sahara trips via an approved local agency). FCDO advises against all travel to parts of the country, and the coast is ~16°C and wet in late December. Not realistic four weeks out — park it for a planned Sahara trip with visa lead time.</div>
+
+  <h2>Weather (late-Dec climate averages)</h2>
+  <div class="wx"><b>Bright winter sun, not beach heat.</b><br>
+  Marrakech: ~19–20°C days, ~6°C nights, sunniest and driest, calm.<br>
+  Essaouira: ~19°C days, ~12°C nights, 6–7 h sun, windy (avg max ~26 km/h), sea ~17°C, a few more rain days.<br>
+  Any pool must be <b>heated</b> to be usable.</div>
+
+  <h2>Entry</h2>
+  <div class="wx">Morocco is visa-free for UK and Belgian passports (stays up to 90 days). Check each passport's validity, especially the child's UK passport.</div>
+
+  <h2>Next steps (nothing is booked)</h2>
+  <ol>
+    <li>Choose option A / B / C / D.</li>
+    <li>Confirm party = all three.</li>
+    <li>Check the LeShuttle amend cost.</li>
+    <li>Phone Club Med if still wanted.</li>
+    <li>Book free-cancellation accommodation first (deadlines 21–23 Dec), then flights.</li>
+  </ol>
+</div>
+
+<div class="panel right">
+  <h2 style="margin-top:0">Indicative totals (family of 3)</h2>
+  <div class="budget" id="budget"></div>
+  <div class="note" style="margin-top:0">Fares are live Ryanair Basic, per person one-way, seen 29 Nov 2026. They exclude David's usual add-ons (Priority &amp; 2 cabin bags, front seats together, Fast Track) — allow roughly €250 for the family return (estimate).</div>
+
+  <h2>Legend</h2>
+  <div class="legend">
+    <i style="background:#f59e0b"></i>A · Marrakech Palmeraie all-inclusive (STN)<br>
+    <i style="background:#10b981"></i>B · Essaouira heated-pool villa (STN)<br>
+    <i style="background:#8b5cf6"></i>C · Twin-centre Essaouira → Marrakech (STN) — solid line = road transfer<br>
+    <i style="background:#38bdf8"></i>D · From Belgium via Charleroi<br>
+    <i style="background:#6b7280"></i>Sold out / not viable · <i style="background:#ef4444"></i>Airport · <i style="background:#e5e5e5"></i>Sight / activity<br>
+    Dashed lines = flights. Hotels: 4★+, bathtub, gym, heated pool. Villas: entire home, private heated pool, out of town.
+  </div>
+
+  <h2>Places to stay — click a code to fly</h2>
+  <table id="tbl"></table>
+  <div class="foot">Prices and availability checked 29 Nov 2026 — New Year week is selling out; recheck before booking.</div>
+</div>
+
+<script>
+const BK = "?checkin=2026-12-28&checkout=2027-01-02&group_adults=2&group_children=1&age=5&no_rooms=1&selected_currency=EUR";
+const AP = {
+  STN: [51.885, 0.235, "London Stansted (STN)"],
+  MH: [51.857, 0.071, "Much Hadham (UK base)"],
+  CRL: [50.459, 4.454, "Brussels South Charleroi (CRL)"],
+  HOME: [51.05, 3.66, "Home – Ghent area"],
+  RAK: [31.607, -8.036, "Marrakech Menara (RAK)"],
+  ESU: [31.3975, -9.6817, "Essaouira Mogador (ESU)"],
+};
+const OPTS = [
+  { k: "A", col: "#f59e0b", rec: true, t: "Marrakech Palmeraie all-inclusive, from Stansted",
+    x: "Easiest, sunniest. STN→RAK Mon 28 Dec 15:00–18:35 (€105) · RAK→STN Sat 2 Jan 10:35–14:15 (€224) = €329 pp → <b>€987</b> for 3. Hotel M1 Iberostar Waves Club Palmeraie, all-inclusive, 5 nights €2,345. Transfers extra (~15 km / 25 min from RAK).",
+    tot: "≈ €3,600 (flights €987 + add-ons ~€250 est. + hotel €2,345) + transfers", sum: 3600,
+    v: [31.66, -7.99], z: 12 },
+  { k: "B", col: "#10b981", t: "Essaouira villa with heated private pool, from Stansted",
+    x: "STN→ESU Mon 28 Dec 06:15–09:55 (€75) · ESU→STN Sat 2 Jan 17:40–21:15 (€352) = €427 pp → <b>€1,281</b> for 3. Villa E1 Villa L Walida, 5 nights €1,454 incl. continental breakfast. Needs a hire car (not yet priced). Cheaper return: RAK→STN 2 Jan 10:35 (€224) = €299 pp / €897, but needs a ~2h45 road transfer leaving ~05:30 — better combined with Option C.",
+    tot: "≈ €3,000 + car", sum: 3000, v: [31.46, -9.72], z: 11 },
+  { k: "C", col: "#8b5cf6", t: "Twin-centre: Essaouira coast → Marrakech for New Year's Eve (the nice one)",
+    x: "STN→ESU Mon 28 Dec 06:15 (€75) · 3 nights Essaouira (28–31 Dec) · road transfer ~2h45 / 190 km Thu 31 Dec · 2 nights Marrakech Palmeraie (31 Dec–2 Jan) · RAK→STN Sat 2 Jan 10:35 (€224) = €299 pp → <b>€897</b> for 3. Split-stay prices NOT yet quoted (NYE gala supplements likely); <i>estimate</i> pro-rata from 5-night quotes ≈ €870 Essaouira villa + €940 Palmeraie resort.",
+    tot: "≈ €3,000–3,400 (estimate) + private transfer", sum: 3400, v: [31.55, -8.85], z: 9 },
+  { k: "D", col: "#38bdf8", t: "From Belgium (tunnel home 29 Dec as booked), 4 nights",
+    x: "<b>Essaouira:</b> CRL→ESU Wed 30 Dec 07:30–10:10 (€55) · ESU→CRL Sun 3 Jan 16:40–21:15 (€454) = €509 pp → <b>€1,527</b>; Villa L Walida 4 nights 30 Dec–3 Jan €1,013. ≈ €2,800 + car + add-ons.<br><b>Marrakech:</b> CRL→RAK Wed 30 Dec 20:00–22:30 (€54) · RAK→CRL Sun 3 Jan 18:15–22:50 (€582) = €636 pp → <b>€1,908</b>; Iberostar Waves Club Palmeraie 4 nights €1,977. ≈ €4,100.<br>Downsides: one night shorter, pricier returns, lands 21:15–22:50 the night before work.",
+    tot: "≈ €2,800 (Essaouira) + car · ≈ €4,100 (Marrakech)", sum: 4100, v: "all" },
+];
+const BUDGET = [
+  ["A · Marrakech AI", 3600, "≈ €3,600", "#f59e0b"],
+  ["B · Essaouira villa", 3000, "≈ €3,000 + car", "#10b981"],
+  ["C · Twin-centre", 3400, "€3,000–3,400", "#8b5cf6"],
+  ["D · CRL Essaouira", 2800, "≈ €2,800 + car", "#38bdf8"],
+  ["D · CRL Marrakech", 4100, "≈ €4,100", "#38bdf8"],
+];
+// [code, name, colour, lat, lon, approx, details, url, reqs, group, small]
+const R_H = "hotel", R_V = "villa";
+const STAYS = [
+  ["M1","Iberostar Waves Club Palmeraie Marrakech","#f59e0b",31.706,-7.965,true,
+   "<b>PICK (Option A).</b> All-inclusive · Booking.com 8.8 (1,267 reviews). Double Room Garden View, 2 adults + 1 child, 5 nights 28 Dec–2 Jan: <b>€2,345</b>, free cancellation before 23 Dec, pay at property. 4 nights 30 Dec–3 Jan: €1,977.",
+   "https://www.booking.com/hotel/ma/iberostar-club-palmeraie-marrakech.en-gb.html" + BK,
+   {t:R_H, pool:"ok", bath:"ok", gym:"ok"}, "Marrakech Palmeraie"],
+  ["M2","Barceló Palmeraie Oasis Resort","#f59e0b",31.699,-7.937,true,
+   "Booking.com 8.2 (908). Premium room 2A+1C, 5 nights: €2,008 B&amp;B free-cancel (before 14 Dec) / €1,763 non-refundable / €2,350 all-inclusive non-refundable. 4 nights from 30 Dec: €1,655 B&amp;B.",
+   "https://www.booking.com/hotel/ma/pullman-marrakech-palmeraie.en-gb.html",
+   {t:R_H, pool:"ok", bath:"ok", gym:"ok"}, "Marrakech Palmeraie"],
+  ["M3","Be Live Experience Marrakech Palmeraie (all-inclusive)","#f59e0b",31.676,-7.963,true,
+   "Booking.com 8.1 (1,336). 5 nights €1,668, free cancellation before 21 Dec.",
+   "https://www.booking.com/hotel/ma/be-live-experience-marrakech-palmeraie.en-gb.html",
+   {t:R_H, pool:"nc", bath:"ok", gym:"ok"}, "Marrakech Palmeraie"],
+  ["M4","Pavillon du Golf – Palmeraie suites","#f59e0b",31.668,-7.972,true,
+   "Booking.com 8.4 (1,183). Suite with Pool View, 5 nights €1,294 B&amp;B, free cancellation before 26 Dec.",
+   "https://www.booking.com/hotel/ma/le-pavillon-du-golf.en-gb.html",
+   {t:R_H, pool:"nc", bath:"nc", gym:"nc"}, "Marrakech Palmeraie"],
+  ["CM","Club Med Marrakech La Palmeraie","#6b7280",31.679,-7.976,true,
+   "<b>Sold out online</b> for every New Year pairing tested; calendar shows 'limited availability', guide £2,236 pp / 7 nights from 28 Dec. Phone Club Med UK 03453 676767 for cancellations. From 9 Jan ~£900 pp/week.",
+   "https://www.clubmed.co.uk/r/marrakech-la-palmeraie/y", null, "Marrakech Palmeraie"],
+  ["E1","Villa L Walida – Piscine chauffée","#10b981",31.455,-9.720,true,
+   "<b>PICK (Options B/C/D).</b> Booking.com 9.0 (46). Villa with private heated pool, 7.4 km from Essaouira centre. 5 nights <b>€1,454</b> incl. continental breakfast, free cancellation before 21 Dec. 4 nights 30 Dec–3 Jan: €1,013.",
+   "https://www.booking.com/hotel/ma/villa-l-walida.en-gb.html" + BK,
+   {t:R_V, home:"ok", pool:"ok", out:"ok"}, "Essaouira"],
+  ["E2","Maison Insa","#10b981",31.440,-9.680,true,
+   "Booking.com 9.9 (52). Villa, 11.4 km from centre. 5 nights €1,107 with breakfast, free cancellation before 27 Dec (€1,001 non-refundable).",
+   "https://www.booking.com/hotel/ma/maison-insa.en-gb.html",
+   {t:R_V, home:"ok", pool:"nc", out:"ok"}, "Essaouira"],
+  ["E3","Villa Les Jardins Fleuris","#10b981",31.435,-9.700,true,
+   "Booking.com 9.2 (90). Villa with private pool, 12.4 km out. 5 nights €1,511, free cancellation before 23 Dec.",
+   "https://www.booking.com/hotel/ma/villa-les-jardins-fleuris.en-gb.html",
+   {t:R_V, home:"ok", pool:"nc", out:"ok"}, "Essaouira"],
+  ["E4","Hotel Le Golf d'Essaouira &amp; Spa (former Sofitel Mogador)","#10b981",31.483,-9.766,false,
+   "Booking.com only 6.9 (1,354). Superior room 5 nights €832 B&amp;B — room max 2 persons, family needs a larger room or second room. Listed for completeness; below David's usual standard.",
+   null, {t:R_H, pool:"nc", bath:"nc", gym:"nc"}, "Essaouira"],
+  ["S1","Sofitel Essaouira Beach &amp; Spa","#6b7280",31.5065,-9.765,false,"Booking.com 8.2 — <b>sold out</b> for these dates.",null,null,"Sold out",true],
+  ["S2","Heure Bleue Palais","#6b7280",31.5125,-9.768,false,"Booking.com 9.0 — <b>sold out</b> for these dates.",null,null,"Sold out",true],
+  ["S3","Le Jardin des Douars","#6b7280",31.468,-9.708,true,"Booking.com 9.5 — <b>sold out</b> for these dates.",null,null,"Sold out",true],
+];
+const POIS = [
+  ["Essaouira medina &amp; Skala ramparts",31.5146,-9.7735,false],
+  ["Essaouira fishing port",31.5085,-9.774,false],
+  ["Essaouira beach (camel/pony rides)",31.500,-9.765,false],
+  ["Sidi Kaouki beach",31.353,-9.795,false],
+  ["Jemaa el-Fnaa",31.6258,-7.9892,false],
+  ["Jardin Majorelle",31.6417,-8.0033,false],
+  ["Palmeraie camel rides",31.69,-7.96,true],
+];
+const APPROX = "<br><i style='color:#a3a3a3'>Approximate location.</i>";
+
+const map = L.map("map", { zoomControl: false, worldCopyJump: true });
+L.control.zoom({ position: "bottomright" }).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { attribution: "Tiles &copy; Esri", maxZoom: 17 }).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 17, opacity: 0.85 }).addTo(map);
+
+// Flights (dashed) per option colour
+const ll = k => [AP[k][0], AP[k][1]];
+const FLIGHTS = [
+  ["STN","RAK","#f59e0b","A/C · STN⇄RAK"],
+  ["STN","ESU","#10b981","B/C · STN⇄ESU"],
+  ["CRL","ESU","#38bdf8","D · CRL⇄ESU"],
+  ["CRL","RAK","#38bdf8","D · CRL⇄RAK"],
+];
+FLIGHTS.forEach(([a, b, col, lab], i) => {
+  L.polyline([ll(a), ll(b)], { color: col, weight: 2.5, opacity: 0.8, dashArray: "8 7" }).addTo(map).bindTooltip(lab, { sticky: true });
+});
+const ROAD = [[31.513,-9.770],[31.52,-9.35],[31.56,-8.76],[31.63,-8.01]];
+L.polyline(ROAD, { color: "#8b5cf6", weight: 4, opacity: 0.9 }).addTo(map).bindTooltip("C · road transfer Essaouira → Marrakech, ~2h45 / 190 km, Thu 31 Dec", { sticky: true });
+// UK base + home links (thin)
+L.polyline([ll("MH"), ll("STN")], { color: "#e5e5e5", weight: 1.5, opacity: 0.6 }).addTo(map);
+L.polyline([ll("HOME"), ll("CRL")], { color: "#e5e5e5", weight: 1.5, opacity: 0.6 }).addTo(map);
+
+Object.entries(AP).forEach(([k, [lat, lon, name]]) => {
+  const base = k === "MH" || k === "HOME";
+  L.circleMarker([lat, lon], { radius: base ? 7 : 9, color: "#fff", weight: 1.5, fillColor: base ? "#e5e5e5" : "#ef4444", fillOpacity: 0.95 }).addTo(map)
+    .bindTooltip(base ? name : k, { permanent: true, direction: "right", className: "lblw", offset: [8, 0] })
+    .bindPopup(`<b>${name}</b>` + (k === "MH" ? "<br>~15 min to Stansted" : ""));
+});
+
+const REQ = { ok: "<span class='ok'>✓</span>", nc: "<span class='nc'>not confirmed</span>", no: "<span class='no'>✗</span>" };
+function reqLine(r) {
+  if (!r) return "";
+  if (r.t === R_H) return `4★+ · bath ${REQ[r.bath]} · gym ${REQ[r.gym]} · heated pool ${REQ[r.pool]}`;
+  return `entire home ${REQ[r.home]} · private heated pool ${REQ[r.pool]} · out of town ${REQ[r.out]}`;
+}
+const markers = {};
+let rows = "", grp = "";
+STAYS.forEach(([c, name, col, lat, lon, approx, det, url, req, g, small]) => {
+  const pop = `<b>${c} · ${name}</b><br>${det}` + (req ? `<br><span style="color:#a3a3a3">${reqLine(req)}</span>` : "") + (url ? `<br><a href="${url}" target="_blank" rel="noopener">Open listing</a>` : "") + (approx ? APPROX : "");
+  const m = L.circleMarker([lat, lon], { radius: small ? 7 : 13, color: "#fff", weight: small ? 1 : 2, fillColor: col, fillOpacity: 0.95 }).addTo(map)
+    .bindTooltip(small ? c : c, { permanent: !small, direction: "center", className: "lbl" })
+    .bindPopup(pop);
+  markers[c] = m;
+  if (g !== grp) { rows += `<tr class="grp"><td colspan="3">${g}</td></tr>`; grp = g; }
+  rows += `<tr><td><span class="code" style="background:${col}" data-c="${c}">${c}</span></td><td><b style="color:#fff">${name}</b><br><span style="color:#a3a3a3">${det}</span><span class="req">${reqLine(req)}</span></td><td class="book">${url ? `<a href="${url}" target="_blank" rel="noopener">Open</a>` : ""}</td></tr>`;
+});
+document.getElementById("tbl").innerHTML = rows;
+document.querySelectorAll(".code[data-c]").forEach(el => el.onclick = () => { const m = markers[el.dataset.c]; map.flyTo(m.getLatLng(), 14, { duration: 0.6 }); m.openPopup(); });
+
+POIS.forEach(([name, lat, lon, approx]) => {
+  L.circleMarker([lat, lon], { radius: 5, color: "#111", weight: 1, fillColor: "#e5e5e5", fillOpacity: 0.95 }).addTo(map)
+    .bindTooltip(name, { direction: "top", offset: [0, -4] })
+    .bindPopup(`<b>${name}</b>` + (approx ? APPROX : ""));
+});
+
+document.getElementById("opts").innerHTML = OPTS.map((o, i) => `<div class="card" style="border-color:${o.col}" data-i="${i}"><b>${o.k} · ${o.t}</b>${o.rec ? '<span class="tag">RECOMMENDED</span>' : ""}<br>${o.x}<span class="tot">${o.tot}</span></div>`).join("");
+
+const max = Math.max(...BUDGET.map(b => b[1]));
+document.getElementById("budget").innerHTML = BUDGET.map(([l, v, s, col]) => `<div class="brow"><span class="l">${l}</span><div class="bar"><i style="width:${(v / max * 100).toFixed(0)}%;background:${col}"></i></div><span class="v">${s}</span></div>`).join("");
+
+const narrow = () => window.innerWidth <= 1000;
+const pad = () => narrow() ? { paddingTopLeft: [20, 20], paddingBottomRight: [20, 20] } : { paddingTopLeft: [450, 30], paddingBottomRight: [490, 30] };
+const MOROCCO = L.latLngBounds([[31.33, -9.82], [31.72, -7.92]]);
+const ALL = L.latLngBounds([ll("STN"), ll("MH"), ll("CRL"), ll("HOME"), ll("RAK"), ll("ESU")]);
+const showMorocco = () => map.flyToBounds(MOROCCO, Object.assign({ duration: 0.7 }, pad()));
+const showAll = () => map.flyToBounds(ALL, Object.assign({ duration: 0.7 }, pad()));
+document.getElementById("vMor").onclick = showMorocco;
+document.getElementById("vAll").onclick = showAll;
+document.querySelectorAll(".card[data-i]").forEach(el => el.onclick = () => {
+  const o = OPTS[el.dataset.i];
+  if (o.v === "all") showAll(); else map.flyTo(o.v, o.z, { duration: 0.7 });
+});
+map.fitBounds(MOROCCO, pad());
+</script>
+</body>
+</html>
